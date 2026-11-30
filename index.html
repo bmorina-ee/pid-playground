@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=6da1a63-1796059915" />
-    <script src="js/playground.js?v=6da1a63-1796059915"></script>
+    <link rel="stylesheet" href="style.css?v=e274f9d-1796060144" />
+    <script src="js/playground.js?v=e274f9d-1796060144"></script>
   </head>
   <body onload="main()">
     <main>
@@ -38,17 +38,6 @@
             aria-labelledby="system-heading"></div>
         </div>
         <p id="system-goal" class="goal"></p>
-        <div class="background-picker">
-          <label for="background">Background color</label>
-          <input id="background" type="color" />
-          <button id="random-background" type="button">Random</button>
-          <button id="reset-background" type="button">Default</button>
-        </div>
-        <div class="background-picker">
-          <label for="text-color">Text color</label>
-          <input id="text-color" type="color" />
-          <button id="auto-text" type="button">Auto</button>
-        </div>
         <p id="system-description" class="subtitle">Loading…</p>
       </header>
 
@@ -532,44 +521,6 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="chart-heading">
-        <h2 id="chart-heading" class="visually-hidden">Step response</h2>
-        <div class="legend" aria-hidden="true">
-          <span><i class="swatch response"></i><span id="legend-output">Output</span></span>
-          <span><i class="swatch setpoint"></i>Setpoint</span>
-          <span id="legend-sensor" hidden><i class="swatch sensor"></i>Sensor reading</span>
-        </div>
-        <canvas id="chart" role="img" aria-label="Step response chart of the output over time">
-        </canvas>
-      </section>
-
-      <section class="card" aria-label="Response measurements">
-        <p id="status" class="status" aria-live="polite">Loading the simulator…</p>
-        <p id="noise-note" class="effort-note noise-note"></p>
-        <p id="push-note" class="effort-note"></p>
-        <p id="delay-note" class="effort-note"></p>
-        <p id="load-note" class="effort-note"></p>
-        <p id="friction-note" class="effort-note"></p>
-        <dl class="metrics">
-          <div><dt>Overshoot</dt><dd id="overshoot">—</dd></div>
-          <div><dt>Rise time</dt><dd id="rise-time">—</dd></div>
-          <div><dt>Settling time</dt><dd id="settling-time">—</dd></div>
-          <div><dt>Steady-state error</dt><dd id="steady-state-error">—</dd></div>
-          <div class="wide">
-            <dt id="peak-effort-label">Peak effort</dt>
-            <dd id="peak-effort">—</dd>
-            <p id="effort-note" class="effort-note"></p>
-          </div>
-        </dl>
-      </section>
-
-      <section class="card" aria-labelledby="challenge-heading">
-        <h2 id="challenge-heading" class="challenge-heading">Challenge: meet the spec</h2>
-        <p class="challenge-intro">Tune the gains below until every goal shows ✓.</p>
-        <ul id="challenge-goals" class="challenge-goals"></ul>
-        <p id="challenge-result" class="challenge-result" aria-live="polite"></p>
-      </section>
-
       <section class="card controls" aria-label="Controller gains">
         <label class="gain">
           <span class="gain-name">K<sub>p</sub> <small>proportional</small></span>
@@ -632,6 +583,58 @@
             <span id="delay-label">Delay</span>
           </label>
         </details>
+      </section>
+
+      <section class="card" aria-labelledby="chart-heading">
+        <h2 id="chart-heading" class="visually-hidden">Step response</h2>
+        <div class="legend" aria-hidden="true">
+          <span><i class="swatch response"></i><span id="legend-output">Output</span></span>
+          <span><i class="swatch setpoint"></i>Setpoint</span>
+          <span id="legend-sensor" hidden><i class="swatch sensor"></i>Sensor reading</span>
+        </div>
+        <canvas id="chart" role="img" aria-label="Step response chart of the output over time">
+        </canvas>
+      </section>
+
+      <section class="card" aria-label="Response measurements">
+        <p id="status" class="status" aria-live="polite">Loading the simulator…</p>
+        <p id="noise-note" class="effort-note noise-note"></p>
+        <p id="push-note" class="effort-note"></p>
+        <p id="delay-note" class="effort-note"></p>
+        <p id="load-note" class="effort-note"></p>
+        <p id="friction-note" class="effort-note"></p>
+        <dl class="metrics">
+          <div><dt>Overshoot</dt><dd id="overshoot">—</dd></div>
+          <div><dt>Rise time</dt><dd id="rise-time">—</dd></div>
+          <div><dt>Settling time</dt><dd id="settling-time">—</dd></div>
+          <div><dt>Steady-state error</dt><dd id="steady-state-error">—</dd></div>
+          <div class="wide">
+            <dt id="peak-effort-label">Peak effort</dt>
+            <dd id="peak-effort">—</dd>
+            <p id="effort-note" class="effort-note"></p>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="challenge-heading">
+        <h2 id="challenge-heading" class="challenge-heading">Challenge: meet the spec</h2>
+        <p class="challenge-intro">Tune the dials above until every goal shows ✓.</p>
+        <ul id="challenge-goals" class="challenge-goals"></ul>
+        <p id="challenge-result" class="challenge-result" aria-live="polite"></p>
+      </section>
+
+      <section class="colors" aria-label="Colors">
+        <div class="background-picker">
+          <label for="background">Background color</label>
+          <input id="background" type="color" />
+          <button id="random-background" type="button">Random</button>
+          <button id="reset-background" type="button">Default</button>
+        </div>
+        <div class="background-picker">
+          <label for="text-color">Text color</label>
+          <input id="text-color" type="color" />
+          <button id="auto-text" type="button">Auto</button>
+        </div>
       </section>
 
       <footer id="model-details"></footer>

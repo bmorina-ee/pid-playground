@@ -107,6 +107,10 @@ h1 {
   color: var(--page-muted);
 }
 
+.colors {
+  margin-bottom: 16px;
+}
+
 .background-picker {
   display: flex;
   flex-wrap: wrap;
