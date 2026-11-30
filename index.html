@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=b353e37-1796063254" />
-    <script src="js/playground.js?v=b353e37-1796063254"></script>
+    <link rel="stylesheet" href="style.css?v=cb83385-1796063716" />
+    <script src="js/playground.js?v=cb83385-1796063716"></script>
   </head>
   <body onload="main()">
     <main>
@@ -125,7 +125,7 @@
               <td>Lower K<sub>p</sub>, or add K<sub>d</sub></td>
             </tr>
             <tr>
-              <td>Hill, headwind, sticky friction or a package: a steady push holds it back</td>
+              <td>Hill, headwind, current, sticky friction or a package: a steady push holds it back</td>
               <td>K<sub>i</sub>, which keeps adding push until it's made up</td>
             </tr>
             <tr>
@@ -373,6 +373,12 @@
             stronger wind speeds the turbine up, then it stops. It's over before K<sub>i</sub> can
             do much, so K<sub>p</sub> matters most. On the drone K<sub>d</sub> helps too; on the
             turbine a little helps, but too much makes it worse.
+          </li>
+          <li>
+            <strong>Current</strong> (boat only): water keeps pushing the bow north. K<sub>p</sub>
+            only turns the rudder while the boat is off course, so it rests a little off; only
+            K<sub>i</sub> brings it all the way back. Turn on anti-windup with it, so
+            K<sub>i</sub> doesn't store up push during the first turn.
           </li>
           <li>
             <strong>Wave</strong> (boat only): a big wave hits the bow and turns the boat off its
