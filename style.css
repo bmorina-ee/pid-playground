@@ -131,17 +131,18 @@ h1 {
   font-weight: 400;
 }
 
+/* The buttons sit in groups, each under the lesson its systems share. */
 .system-picker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-top: 10px;
   font-weight: 600;
 }
 
+.system-group-title {
+  margin: 10px 0 4px;
+  font-size: 0.9rem;
+}
+
 .system-buttons {
-  flex: 1;
-  max-width: 760px;
   display: grid;
   /* Rows of three on a phone, rows of five where there's room. */
   grid-template-columns: repeat(3, 1fr);
