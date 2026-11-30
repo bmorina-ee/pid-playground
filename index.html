@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=96fc286-1796061122" />
-    <script src="js/playground.js?v=96fc286-1796061122"></script>
+    <link rel="stylesheet" href="style.css?v=1bff9de-1796062103" />
+    <script src="js/playground.js?v=1bff9de-1796062103"></script>
   </head>
   <body onload="main()">
     <main>
@@ -108,6 +108,11 @@
             </tr>
             <tr>
               <td>Sensor noise: K<sub>d</sub> reacts to every flicker and gets twitchy</td>
+              <td>Derivative filter</td>
+            </tr>
+            <tr>
+              <td>Coarse sensor: the reading jumps in stairs, and K<sub>d</sub> kicks at each one
+              </td>
               <td>Derivative filter</td>
             </tr>
             <tr>
@@ -337,6 +342,11 @@
             the flickery reading (the thin gray line), and K<sub>d</sub> overreacts to it.
           </li>
           <li>
+            <strong>Coarse sensor:</strong> a cheap sensor only reads in steps, like a thermometer
+            that shows whole degrees. Its line turns into stairs, and K<sub>d</sub> kicks at each
+            one.
+          </li>
+          <li>
             <strong>Derivative filter:</strong> smooths the flicker before K<sub>d</sub> reacts,
             so the push stays calm.
           </li>
@@ -560,6 +570,10 @@
             <span>Sensor noise: the sensor's reading wobbles by about 2%, like a real one</span>
           </label>
           <label class="real-limit">
+            <input id="coarse-sensor" type="checkbox" />
+            <span id="coarse-sensor-label">Coarse sensor</span>
+          </label>
+          <label class="real-limit">
             <input id="derivative-filter" type="checkbox" />
             <span>Derivative filter: smooth the reading before Kd reacts, like real controllers do</span>
           </label>
@@ -600,6 +614,7 @@
       <section class="card" aria-label="Response measurements">
         <p id="status" class="status" aria-live="polite">Loading the simulator…</p>
         <p id="noise-note" class="effort-note noise-note"></p>
+        <p id="coarse-note" class="effort-note noise-note"></p>
         <p id="push-note" class="effort-note"></p>
         <p id="delay-note" class="effort-note"></p>
         <p id="load-note" class="effort-note"></p>

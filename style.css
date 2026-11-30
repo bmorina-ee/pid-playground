@@ -246,6 +246,10 @@ h1 {
   border-top: 1px solid var(--chart-sensor);
 }
 
+.stairs .swatch.sensor {
+  border-top: 1.5px solid var(--chart-label);
+}
+
 .legend [hidden] {
   display: none;
 }
@@ -299,6 +303,10 @@ canvas {
   margin: 2px 0 0;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.status ~ .effort-note {
+  margin-bottom: 10px;
 }
 
 .effort-note:empty {
