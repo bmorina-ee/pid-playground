@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=1bff9de-1796062297" />
-    <script src="js/playground.js?v=1bff9de-1796062297"></script>
+    <link rel="stylesheet" href="style.css?v=1fd979c-1796062918" />
+    <script src="js/playground.js?v=1fd979c-1796062918"></script>
   </head>
   <body onload="main()">
     <main>
@@ -114,6 +114,11 @@
               <td>Coarse sensor: the reading jumps in stairs, and K<sub>d</sub> kicks at each one
               </td>
               <td>Derivative filter</td>
+            </tr>
+            <tr>
+              <td>Slow actuator: the push trails behind, so it keeps going after it should have
+                eased off</td>
+              <td>Usually more K<sub>d</sub>, which eases off earlier, or a gentler K<sub>p</sub></td>
             </tr>
             <tr>
               <td>Delay: a strong K<sub>p</sub> overcorrects and wobbles</td>
@@ -366,6 +371,11 @@
             turbine a little helps, but too much makes it worse.
           </li>
           <li>
+            <strong>Slow actuator:</strong> a real engine or valve takes time to build up to what
+            it's told. A small chart shows the push asked for and the push that arrives, always
+            trailing. Unlike a delay, it starts moving right away.
+          </li>
+          <li>
             <strong>Delay</strong> (car only): the engine acts on each command late. A strong
             controller then wobbles; see the section below.
           </li>
@@ -593,6 +603,10 @@
             <input id="heavy-load" type="checkbox" />
             <span id="load-label">Heavy load</span>
           </label>
+          <label class="real-limit">
+            <input id="slow-actuator" type="checkbox" />
+            <span id="slow-actuator-label">Slow actuator</span>
+          </label>
           <label id="delay-row" class="real-limit">
             <input id="delay" type="checkbox" />
             <span id="delay-label">Delay</span>
@@ -609,12 +623,21 @@
         </div>
         <canvas id="chart" role="img" aria-label="Step response chart of the output over time">
         </canvas>
+        <div id="push-figure" hidden>
+          <div class="legend push-legend" aria-hidden="true">
+            <span><i class="swatch asked"></i>Push asked for</span>
+            <span><i class="swatch arrives"></i>Push that arrives</span>
+          </div>
+          <canvas id="push-chart" role="img"
+            aria-label="The push the controller asks for, and the push that arrives late"></canvas>
+        </div>
       </section>
 
       <section class="card" aria-label="Response measurements">
         <p id="status" class="status" aria-live="polite">Loading the simulator…</p>
         <p id="noise-note" class="effort-note noise-note"></p>
         <p id="coarse-note" class="effort-note noise-note"></p>
+        <p id="slow-note" class="effort-note"></p>
         <p id="push-note" class="effort-note"></p>
         <p id="delay-note" class="effort-note"></p>
         <p id="load-note" class="effort-note"></p>
