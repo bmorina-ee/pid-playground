@@ -595,6 +595,16 @@ footer {
   margin: 0 0 6px;
 }
 
+.trying-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trying-buttons button {
+  padding: 0 12px;
+}
+
 .trying-watch {
   font-weight: 600;
 }
