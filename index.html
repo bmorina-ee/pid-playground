@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=121177c-1796164998" />
-    <script src="js/playground.js?v=121177c-1796164998"></script>
+    <link rel="stylesheet" href="style.css?v=b1ce8f9-1796165313" />
+    <script src="js/playground.js?v=b1ce8f9-1796165313"></script>
   </head>
   <body onload="main()">
     <main>
@@ -41,7 +41,7 @@
         <p id="system-description" class="subtitle">Loading…</p>
       </header>
 
-      <details class="card guide">
+      <details id="guide" class="card guide">
         <summary>Guide: how this works</summary>
 
         <h3>What this app does</h3>
@@ -152,6 +152,11 @@
           K<sub>p</sub> 10 it overshoots about 37% and stops short. Add K<sub>i</sub> 5: the gap
           closes, but the overshoot grows to about 44%. Then add K<sub>d</sub> 4: the overshoot
           drops to about 13%.
+        </p>
+        <p class="try-row">
+          <button type="button" data-try="spring-p">Try K<sub>p</sub></button>
+          <button type="button" data-try="spring-pi">Add K<sub>i</sub></button>
+          <button type="button" data-try="spring-pid">Add K<sub>d</sub></button>
         </p>
 
         <h3>The picture and the chart</h3>
@@ -363,6 +368,10 @@
             <strong>Hill</strong> (car only): partway through, the road turns uphill and gravity
             pulls the car back. K<sub>p</sub> alone leaves it slower for good; K<sub>i</sub> keeps
             adding push until it's back at the target speed.
+            <p class="try-row">
+              <button type="button" data-try="hill-held">Try the hill</button>
+              <button type="button" data-try="hill-back">Try the fix</button>
+            </p>
           </li>
           <li>
             <strong>Headwind</strong> (car only): a wind starts blowing against the car, adding
@@ -379,6 +388,10 @@
             only turns the rudder while the boat is off course, so it rests a little off; only
             K<sub>i</sub> brings it all the way back. Turn on anti-windup with it, so
             K<sub>i</sub> doesn't store up push during the first turn.
+            <p class="try-row">
+              <button type="button" data-try="current-held">Try the current</button>
+              <button type="button" data-try="current-back">Try the fix</button>
+            </p>
           </li>
           <li>
             <strong>Wave</strong> (boat only): a big wave hits the bow and turns the boat off its
@@ -447,6 +460,10 @@
           100 and note the Overshoot. Then open Real-world effects and turn on Anti-windup: the
           overshoot drops.
         </p>
+        <p class="try-row">
+          <button type="button" data-try="windup">Try windup</button>
+          <button type="button" data-try="anti-windup">Try the fix</button>
+        </p>
 
         <h3>The delay, with a shower</h3>
         <p>
@@ -498,6 +515,10 @@
           on Delay, and drag K<sub>p</sub> up to about 1500: the car wobbles. Then raise
           K<sub>d</sub> to about 500: it calms down.
         </p>
+        <p class="try-row">
+          <button type="button" data-try="delay-wobble">Try the wobble</button>
+          <button type="button" data-try="delay-calm">Try the fix</button>
+        </p>
 
         <h3>Sticky friction, with a heavy couch</h3>
         <p>
@@ -536,6 +557,10 @@
           on Sticky friction, and drag K<sub>p</sub> down to 10: the car stays stuck. Then raise
           K<sub>i</sub> to about 5: after a moment it breaks free.
         </p>
+        <p class="try-row">
+          <button type="button" data-try="friction-stuck">Try it stuck</button>
+          <button type="button" data-try="friction-free">Try the fix</button>
+        </p>
 
         <h3>Try this first</h3>
         <ol>
@@ -546,6 +571,12 @@
             drops.</li>
         </ol>
       </details>
+
+      <div id="trying" class="trying" role="status" hidden>
+        <p id="trying-watch" class="trying-watch"></p>
+        <p id="trying-setup" class="hint"></p>
+        <button id="back-to-guide" type="button">Back to the guide</button>
+      </div>
 
       <section class="card pinned-card" aria-label="Picture of the system">
         <canvas id="diagram" role="img"

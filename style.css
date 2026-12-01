@@ -567,6 +567,38 @@ footer {
   white-space: nowrap;
 }
 
+/* The guide's one-tap experiments, and what shows above the picture while trying one. */
+.guide .try-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+
+.try-row button {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.trying {
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.trying p {
+  margin: 0 0 6px;
+}
+
+.trying-watch {
+  font-weight: 600;
+}
+
 /* The guide's "what goes wrong / what helps" table. */
 .fits-together {
   width: 100%;
