@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=80b04bb-1796165568" />
-    <script src="js/playground.js?v=80b04bb-1796165568"></script>
+    <link rel="stylesheet" href="style.css?v=b9fda70-1796175061" />
+    <script src="js/playground.js?v=b9fda70-1796175061"></script>
   </head>
   <body onload="main()">
     <main>
@@ -208,36 +208,60 @@
           <li>
             <strong>Car:</strong> air drag holds it at 22.7 m/s instead of 25. Set K<sub>i</sub> to
             50: it overshoots about 15%. Turn on anti-windup: no overshoot.
+            <p class="try-row">
+              <button type="button" data-try="system-car">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Motor:</strong> friction holds it at 0.91 rad/s instead of 1. Set K<sub>i</sub>
             to 30: it ends within 2% of 1.
+            <p class="try-row">
+              <button type="button" data-try="system-motor">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Spring:</strong> the spring pulls it back, and it overshoots 37%. Set
             K<sub>d</sub> to 4: the overshoot drops below 1%, but it still stops short.
+            <p class="try-row">
+              <button type="button" data-try="system-spring">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Drone:</strong> its weight holds it at 7.1 m instead of 10. Set K<sub>i</sub>
             to 1: it climbs to 10 m.
+            <p class="try-row">
+              <button type="button" data-try="system-drone">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Elevator:</strong> a full car outweighs its counterweight, so it stops 1.4 m
             below the floor. Set K<sub>i</sub> to 500: it ends 0.14 m away, but rides 3 m past the
             floor first.
+            <p class="try-row">
+              <button type="button" data-try="system-elevator">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Helicopter:</strong> the main rotor keeps twisting it, so it stops 18° short.
             Set K<sub>i</sub> to 5: it ends on 90°, after overshooting about 13%.
+            <p class="try-row">
+              <button type="button" data-try="system-helicopter">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Traffic:</strong> a traffic light on a freeway ramp. K<sub>p</sub> fills the
             freeway to 22 of 24 cars/km. Set K<sub>i</sub> to 20: 24. At 100 it shoots up to 26,
             past 25, where a jam starts.
+            <p class="try-row">
+              <button type="button" data-try="system-traffic">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Turbine:</strong> the generator holds it at 10.6 rpm instead of 15. Set
             K<sub>i</sub> to 3: it overspeeds to 21. Turn on anti-windup: it peaks at 16.
+            <p class="try-row">
+              <button type="button" data-try="system-turbine">Try it</button>
+            </p>
           </li>
         </ul>
 
@@ -250,22 +274,37 @@
           <li>
             <strong>Heater:</strong> a 3D printer's bed stops near 53 °C instead of 60. Set
             K<sub>i</sub> to 0.1: it overshoots to 71 °C. Turn on anti-windup: it peaks at 60.5.
+            <p class="try-row">
+              <button type="button" data-try="system-heater">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Kettle:</strong> it ends near 79 °C, close to its 80 °C target. Set
             K<sub>i</sub> to 0.5: it boils.
+            <p class="try-row">
+              <button type="button" data-try="system-kettle">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Thermostat:</strong> the house stops at 19.8 °C instead of 21. Set
             K<sub>i</sub> to 10: it overshoots to 23.2 °C. Turn on anti-windup: it peaks at 21.3.
+            <p class="try-row">
+              <button type="button" data-try="system-thermostat">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Tank:</strong> its drain holds it at 0.74 m instead of 1. Set K<sub>i</sub> to
             0.1: it fills to 1.45 m. Turn on anti-windup: it peaks at 1.05.
+            <p class="try-row">
+              <button type="button" data-try="system-tank">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Train:</strong> brakes can stop it but not back it up. It passes the mark by 12
             m; set K<sub>d</sub> to 100 and it stops 1.4 m before it.
+            <p class="try-row">
+              <button type="button" data-try="system-train">Try it</button>
+            </p>
           </li>
         </ul>
 
@@ -278,23 +317,38 @@
           <li>
             <strong>Boat:</strong> it swings past its course by about 9%. Set K<sub>d</sub> to 2:
             below 1%.
+            <p class="try-row">
+              <button type="button" data-try="system-boat">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Satellite:</strong> nothing in space slows it down. Set K<sub>d</sub> to 0: it
             swings between 0° and 180° forever. Set it to 0.01: less than 1% overshoot.
+            <p class="try-row">
+              <button type="button" data-try="system-satellite">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Plane:</strong> set K<sub>d</sub> to 0: it climbs past 300 m, then dives. Set
             it to 0.3: it levels off at 100 m with no overshoot.
+            <p class="try-row">
+              <button type="button" data-try="system-plane">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Vacuum:</strong> it drifts 14.5 cm from the wall before coming back to 10. Set
             K<sub>d</sub> to 5: it peaks at 10.1 cm.
+            <p class="try-row">
+              <button type="button" data-try="system-vacuum">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Sub:</strong> a pump changes its weight, which changes its speed, which changes
             its depth. Set K<sub>d</sub> to 0: it plunges past 100 m and never settles. Set it to
             25: about 1.4% overshoot.
+            <p class="try-row">
+              <button type="button" data-try="system-sub">Try it</button>
+            </p>
           </li>
         </ul>
 
@@ -306,16 +360,25 @@
           <li>
             <strong>Arm:</strong> gravity sags it to 67° instead of 90°. Set K<sub>i</sub> to 0.1:
             it lifts to 90°.
+            <p class="try-row">
+              <button type="button" data-try="system-arm">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Pendulum:</strong> set K<sub>p</sub> to 0.05: too weak, so it droops at 83°
             instead of standing up at 180°. Set K<sub>p</sub> back to 0.2 and K<sub>d</sub> to 0.05:
             it balances with no overshoot.
+            <p class="try-row">
+              <button type="button" data-try="system-pendulum">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Bicycle:</strong> gravity leans it too far, 12.4° instead of 10°. Set
             K<sub>i</sub> to 1: 10°. Then set K<sub>i</sub> and K<sub>d</sub> both to 0: it falls
             over.
+            <p class="try-row">
+              <button type="button" data-try="system-bicycle">Try it</button>
+            </p>
           </li>
         </ul>
 
@@ -324,21 +387,33 @@
           <li>
             <strong>Rocket:</strong> it gets lighter as it burns fuel. It stops 21 m short of 100.
             Set K<sub>i</sub> to 20: it ends about 2.4 m <em>above</em>.
+            <p class="try-row">
+              <button type="button" data-try="system-rocket">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Suspension:</strong> a speed bump hits after 4 seconds and jolts the car 3.7 cm.
             Set K<sub>d</sub> to 200: the jolt drops to 0.8 cm. (It rides 2.5 cm up instead of 5;
             K<sub>i</sub> fixes that.)
+            <p class="try-row">
+              <button type="button" data-try="system-suspension">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Crane:</strong> it pushes a trolley, but the load hangs on a rope, so every
             push reaches it late. It overshoots 36%. Set K<sub>d</sub> to 600: 4.5%. Set it to
             3000: too much, and it never settles.
+            <p class="try-row">
+              <button type="button" data-try="system-crane">Try it</button>
+            </p>
           </li>
           <li>
             <strong>Washer:</strong> a lump of clothes pushes once every turn. Set K<sub>p</sub> to
             2: it wobbles ±2.9 rpm, and K<sub>i</sub> 2 doesn't change that. At K<sub>p</sub> 8 the
             wobble is ±0.7. K<sub>i</sub> only fixes the average.
+            <p class="try-row">
+              <button type="button" data-try="system-washer">Try it</button>
+            </p>
           </li>
         </ul>
 
