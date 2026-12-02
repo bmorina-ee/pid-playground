@@ -89,6 +89,44 @@ h1 {
   gap: 8px;
 }
 
+.quiz-heading {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.quiz {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.quiz li {
+  margin-bottom: 10px;
+}
+
+.quiz-choices {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.quiz-choices button {
+  min-width: 64px;
+}
+
+.quiz-choices button[aria-pressed="true"] {
+  color: var(--card);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.quiz-feedback.right {
+  color: var(--success);
+}
+
+.quiz-feedback.wrong {
+  color: var(--warning);
+}
+
 .link-button {
   min-height: 44px;
   padding: 0;
