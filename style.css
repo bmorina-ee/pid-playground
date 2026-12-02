@@ -65,6 +65,40 @@ h1 {
   font-size: 1.6rem;
 }
 
+/* The first thing a new visitor can tap, above the system buttons. */
+.try-first {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.try-first p {
+  margin: 0 0 8px;
+}
+
+.try-first-heading {
+  font-weight: 700;
+}
+
+.try-first .try-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link-button {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+}
+
 /* The current system's goal, set apart so it's the first thing you read about it. */
 .goal {
   margin: 10px 0 0;
@@ -568,7 +602,8 @@ footer {
 }
 
 /* The guide's one-tap experiments, and what shows above the picture while trying one. */
-.guide .try-row {
+.guide .try-row,
+.try-first .try-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
