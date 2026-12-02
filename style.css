@@ -407,6 +407,16 @@ canvas {
   cursor: default;
 }
 
+.dial-move-tip {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
 .dial-tip {
   margin: 0 0 10px;
 }

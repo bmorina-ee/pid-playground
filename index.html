@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=8964669-1796175713" />
-    <script src="js/playground.js?v=8964669-1796175713"></script>
+    <link rel="stylesheet" href="style.css?v=718ca27-1796176145" />
+    <script src="js/playground.js?v=718ca27-1796176145"></script>
   </head>
   <body onload="main()">
     <main>
@@ -692,6 +692,7 @@
             <button id="kp-plus" type="button" aria-label="More Kp">+</button>
           </div>
           <span id="kp-hint" class="hint"></span>
+          <p id="kp-tip" class="dial-move-tip" aria-live="polite" hidden></p>
         </div>
         <div class="gain">
           <span class="gain-name">K<sub>i</sub> <small>integral</small></span>
@@ -703,6 +704,7 @@
             <button id="ki-plus" type="button" aria-label="More Ki">+</button>
           </div>
           <span id="ki-hint" class="hint"></span>
+          <p id="ki-tip" class="dial-move-tip" aria-live="polite" hidden></p>
         </div>
         <div class="gain">
           <span class="gain-name">K<sub>d</sub> <small>derivative</small></span>
@@ -714,6 +716,7 @@
             <button id="kd-plus" type="button" aria-label="More Kd">+</button>
           </div>
           <span id="kd-hint" class="hint"></span>
+          <p id="kd-tip" class="dial-move-tip" aria-live="polite" hidden></p>
         </div>
         <p class="hint dial-tip">Tap − or + for one small step, or hold for big ones.</p>
         <button id="reset" type="button">Reset gains</button>
