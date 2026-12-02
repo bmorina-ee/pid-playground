@@ -94,6 +94,18 @@ h1 {
   font-weight: 700;
 }
 
+.system-quiz {
+  margin-top: 8px;
+  padding: 6px 12px 8px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.system-quiz .quiz-heading {
+  margin: 0 0 4px;
+}
+
 .quiz {
   margin: 0 0 8px;
   padding-left: 20px;
