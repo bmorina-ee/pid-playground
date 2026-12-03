@@ -102,6 +102,10 @@ h1 {
   background: var(--surface);
 }
 
+.system-quiz .quiz-question + .quiz-question {
+  margin-top: 10px;
+}
+
 .system-quiz .quiz-heading {
   margin: 0 0 4px;
 }
