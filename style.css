@@ -144,8 +144,17 @@ h1 {
   color: var(--success);
 }
 
-.quiz-why {
-  margin: 0 0 6px;
+.quiz-reasons {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.quiz-reasons[hidden] {
+  display: none;
+}
+
+.quiz-reasons button {
+  text-align: left;
 }
 
 .quiz-feedback.wrong {
