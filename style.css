@@ -144,6 +144,11 @@ h1 {
   color: var(--success);
 }
 
+.quiz-why {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
 .quiz-reasons {
   flex-direction: column;
   align-items: stretch;
