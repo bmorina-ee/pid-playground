@@ -144,6 +144,10 @@ h1 {
   color: var(--success);
 }
 
+.quiz-why {
+  margin: 0 0 6px;
+}
+
 .quiz-feedback.wrong {
   color: var(--warning);
 }
