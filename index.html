@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=d843d08-1796436651" />
-    <script src="js/playground.js?v=d843d08-1796436651"></script>
+    <link rel="stylesheet" href="style.css?v=198e0ca-1796437040" />
+    <script src="js/playground.js?v=198e0ca-1796437040"></script>
   </head>
   <body onload="main()">
     <main>
@@ -104,6 +104,10 @@
           The easy mix-up is K<sub>i</sub> and K<sub>d</sub>, since both help a system settle on
           its target. Ask what's wrong: if it stops short of the target, that's a gap, so
           K<sub>i</sub>; if it swings past the target, that's swinging, so K<sub>d</sub>.
+          But if it goes past once and creeps back slowly, without swinging back and forth, that's
+          K<sub>i</sub>'s push: it builds up while closing the gap and carries the system past.
+          More K<sub>d</sub> barely changes that; with K<sub>i</sub> at 0 it never goes past,
+          though it stops short instead.
         </p>
 
         <h3>How it all fits together</h3>
