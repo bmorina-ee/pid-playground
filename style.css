@@ -120,6 +120,11 @@ h1 {
   font-weight: 700;
 }
 
+.quiz-missed {
+  margin: 0 0 8px;
+  color: var(--warning);
+}
+
 .quiz li {
   margin-bottom: 10px;
 }
