@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=a963847-1796433942" />
-    <script src="js/playground.js?v=a963847-1796433942"></script>
+    <link rel="stylesheet" href="style.css?v=d684049-1796434220" />
+    <script src="js/playground.js?v=d684049-1796434220"></script>
   </head>
   <body onload="main()">
     <main>
@@ -89,6 +89,22 @@
             early when the system is rushing toward the target, like a brake on overshooting.
           </li>
         </ul>
+
+        <h3>The three reasons</h3>
+        <p>
+          After each quiz answer, the quiz asks why each dial in the answer belongs there. The
+          reason is that dial's job, and each dial has one:
+        </p>
+        <ul>
+          <li><strong>K<sub>p</sub>:</strong> "It pushes harder the farther off it is."</li>
+          <li><strong>K<sub>i</sub>:</strong> "It closes the leftover gap."</li>
+          <li><strong>K<sub>d</sub>:</strong> "It brakes the swinging."</li>
+        </ul>
+        <p>
+          The easy mix-up is K<sub>i</sub> and K<sub>d</sub>, since both help a system settle on
+          its target. Ask what's wrong: if it stops short of the target, that's a gap, so
+          K<sub>i</sub>; if it swings past the target, that's swinging, so K<sub>d</sub>.
+        </p>
 
         <h3>How it all fits together</h3>
         <p>
