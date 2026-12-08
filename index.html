@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=366dbd3-1796689429" />
-    <script src="js/playground.js?v=366dbd3-1796689429"></script>
+    <link rel="stylesheet" href="style.css?v=5599cd6-1796762356" />
+    <script src="js/playground.js?v=5599cd6-1796762356"></script>
   </head>
   <body onload="main()">
     <main>
@@ -816,8 +816,10 @@
             aria-label="The push the controller asks for, and the push that arrives late"></canvas>
         </div>
         <div id="pole-figure" hidden>
-          <p class="pole-heading"><strong>Pole map</strong>: each ✕ is a way the spring can
-            move. Drag a dial and watch them.</p>
+          <p class="pole-heading"><strong>Pole map.</strong></p>
+          <p id="pole-watch" class="pole-watch"><strong>Watch the ✕ marks:</strong> drag Kp
+            and they slide along the faint path. If one enters the red, the spring runs
+            away.</p>
           <canvas id="pole-map" role="img"
             aria-label="Pole map: where the spring's poles are for these dials"></canvas>
           <p id="pole-note" class="effort-note" aria-live="polite"></p>

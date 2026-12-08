@@ -375,7 +375,15 @@ h1 {
 }
 
 .pole-heading {
-  margin: 16px 0 6px;
+  margin: 16px 0 4px;
+}
+
+.pole-watch {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
 }
 
 .swatch.asked {
