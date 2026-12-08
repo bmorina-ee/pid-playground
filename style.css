@@ -374,6 +374,10 @@ h1 {
   margin-top: 14px;
 }
 
+.pole-heading {
+  margin: 16px 0 6px;
+}
+
 .swatch.asked {
   border-top: 1.5px dashed var(--chart-label);
 }
