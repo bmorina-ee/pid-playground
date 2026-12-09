@@ -386,6 +386,23 @@ h1 {
   background: var(--surface);
 }
 
+.pole-dials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.pole-dials button {
+  min-width: 56px;
+}
+
+.pole-dials button[aria-pressed="true"] {
+  color: var(--card);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .swatch.asked {
   border-top: 1.5px dashed var(--chart-label);
 }

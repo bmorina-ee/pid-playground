@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>PID Playground</title>
-    <link rel="stylesheet" href="style.css?v=8caa533-1796765939" />
-    <script src="js/playground.js?v=8caa533-1796765939"></script>
+    <link rel="stylesheet" href="style.css?v=a22d3c4-1796776630" />
+    <script src="js/playground.js?v=a22d3c4-1796776630"></script>
   </head>
   <body onload="main()">
     <main>
@@ -817,9 +817,15 @@
         </div>
         <div id="pole-figure" hidden>
           <p class="pole-heading"><strong>Pole map.</strong></p>
-          <p id="pole-watch" class="pole-watch"><strong>Watch the ✕ marks:</strong> drag Kp
-            and they slide along the faint path. If one enters the red, the system runs
-            away.</p>
+          <p id="pole-watch" class="pole-watch"><strong>Watch the ✕ marks:</strong> drag
+            <span id="pole-watch-dial">Kp</span> and they slide along the faint path. If one
+            enters the red, the system runs away.</p>
+          <div class="pole-dials" role="group" aria-label="Which dial the faint path follows">
+            <span>Path traces:</span>
+            <button type="button" id="trace-kp" aria-pressed="true">Kp</button>
+            <button type="button" id="trace-ki" aria-pressed="false">Ki</button>
+            <button type="button" id="trace-kd" aria-pressed="false">Kd</button>
+          </div>
           <canvas id="pole-map" role="img"
             aria-label="Pole map: where the system's poles are for these dials"></canvas>
           <p id="pole-note" class="effort-note" aria-live="polite"></p>
